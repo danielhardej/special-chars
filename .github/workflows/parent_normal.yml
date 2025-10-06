@@ -1,0 +1,13 @@
+name: Parent Workflow Normal
+on:
+  workflow_dispatch:
+
+jobs:
+  test-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simple test step
+        run: |
+          echo "This is the parent workflow WITHOUT + in the name"
+          echo "Workflow name: Parent Workflow Normal"
+          echo "Current time: $(date)"

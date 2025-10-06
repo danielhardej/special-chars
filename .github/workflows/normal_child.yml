@@ -1,0 +1,23 @@
+name: Child Workflow Normal
+
+on:
+  workflow_run:
+    workflows: ['Parent Workflow Normal']
+    types:
+      - completed
+  workflow_dispatch:
+
+jobs:
+  triggered-job:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Test workflow_run trigger
+        run: |
+          echo "This workflow was triggered by: ${{ github.event_name }}"
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            echo "Parent workflow conclusion: ${{ github.event.workflow_run.conclusion }}"
+            echo "Parent workflow name: ${{ github.event.workflow_run.name }}"
+            echo "Parent workflow event: ${{ github.event.workflow_run.event }}"
+          fi
+          echo "SUCCESS: Child workflow (normal) executed successfully!"
